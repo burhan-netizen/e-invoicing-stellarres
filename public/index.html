@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Customer Onboarding &amp; e-Invoicing Form - Stellarres LLC FZ</title>
+  <meta name="description" content="Stellarres LLC FZ customer onboarding form for the UAE Electronic Invoicing (e-Invoicing) rollout. Please complete your company, tax and e-Invoicing details.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stellarres LLC FZ">
+  <meta property="og:title" content="Customer Onboarding &amp; e-Invoicing Form - Stellarres LLC FZ">
+  <meta property="og:description" content="Please complete your company, tax and e-Invoicing details for Stellarres LLC FZ.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="lh"><div class="wrap">
+ <img src="/logo.png" alt="Stellarres: Analyzing Trends, Crafting Flavors" width="1200" height="227">
+ <div class="trn">TRN: 104942409400003<span>Stellarres LLC FZ</span></div>
+</div></header>
+
+<main class="wrap">
+<div class="formwrap">
+<div class="intro" id="intro">
+ <h1>Stellarres LLC FZ: Customer Onboarding, E-Invoicing &amp; Information Collection Form</h1>
+ <p>We are currently updating our customer records in preparation for the implementation of the UAE Electronic Invoicing (e-Invoicing) requirements in accordance with the UAE Federal Tax Authority (FTA) regulations.</p>
+ <p>All customers are requested to complete this form and provide the necessary company, tax registration and e-Invoicing-related information.</p>
+ <p>The information collected will be used for customer master data updates, electronic invoice integration and regulatory compliance.</p>
+</div>
+
+<div class="prog" id="prog">
+ <div class="prog-top"><div><b id="stepName">Company Information</b> <span class="note" id="stepCount">Step 1 of 11</span></div><span class="saved" id="saved">Fields marked <span class="req">*</span> are required. Progress is saved on this device.</span></div>
+ <ol class="bars" id="bars"></ol>
+</div>
+
+<form id="f" novalidate>
+
+<!-- STEP 1 -->
+<div class="step" data-title="Company Information" data-short="Company" data-sec="Section 1">
+<section class="s">
+ <div class="sh"><b>Section 1</b><h2>Company Information</h2></div>
+ <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="legal_name">Company Legal Name <span class="req">*</span></label><input id="legal_name" name="legal_name" autocomplete="organization"><div class="err">This field is required.</div></div></div>
+ <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="tl_no">Trade License Number <span class="req">*</span></label><input id="tl_no" name="tl_no" class="half"><div class="err">This field is required.</div></div></div>
+ <div class="q" data-req="pick" data-pick="entity"><div class="no"></div><div><label class="t" for="entity">Entity Type <span class="req">*</span></label><div class="half"><select id="entity" name="entity"></select><input id="entity_other" name="entity_other" class="other" placeholder="Type entity type" hidden></div><div class="err">Please select or type an entity type.</div></div></div>
+ <div class="row2">
+  <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="inc_date">Company incorporation date <span class="req">*</span></label><input type="date" id="inc_date" name="inc_date"><div class="err">This field is required.</div></div></div>
+  <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="tl_exp">Trade license expiry date <span class="req">*</span></label><input type="date" id="tl_exp" name="tl_exp"><div class="err">This field is required.</div></div></div>
+ </div>
+ <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="address">Registered Business Address <span class="req">*</span></label><textarea id="address" name="address" autocomplete="street-address"></textarea><div class="err">This field is required.</div></div></div>
+ <div class="q"><div class="no"></div><div><label class="t" for="pobox">P.O. Box</label><input id="pobox" name="pobox" class="half"></div></div>
+ <div class="geo">
+  <div class="q" data-req="pick" data-pick="country"><div class="no"></div><div><label class="t" for="country">Country <span class="req">*</span></label><select id="country" name="country"></select><input id="country_other" name="country_other" class="other" placeholder="Type country name" hidden><div class="err">Please select or type a country.</div></div></div>
+  <div class="q" data-pick="state" id="qState" hidden><div class="no"></div><div><label class="t" for="state">State / Province <span class="req">*</span></label><select id="state" name="state"></select><input id="state_other" name="state_other" class="other" placeholder="Type state / province" hidden><div class="err">Please select or type a state.</div></div></div>
+  <div class="q" data-req="pick" data-pick="city"><div class="no"></div><div><label class="t" for="city">City <span class="req">*</span></label><select id="city" name="city"></select><input id="city_other" name="city_other" class="other" placeholder="Type city name" hidden><div class="err">Please select or type a city.</div></div></div>
+  <div class="q" data-pick="postal" id="qPostal" hidden><div class="no"></div><div><label class="t" for="postal">Postal Code <span class="req">*</span></label><select id="postal" name="postal"></select><input id="postal_other" name="postal_other" class="other" placeholder="Type postal code" hidden><div class="err">Please select or type a postal code.</div></div></div>
+ </div>
+ <div class="row2">
+  <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="landline">Landline No <span class="req">*</span></label><div class="ph"><input class="cc" name="landline_cc" aria-label="Landline country code" value="+971"><input type="tel" id="landline" name="landline" data-tel="land" inputmode="numeric" placeholder="4 123 4567"></div><div class="err">Please enter a landline number.</div></div></div>
+  <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="mobile">Mobile No <span class="req">*</span></label><div class="ph"><input class="cc" name="mobile_cc" aria-label="Mobile country code" value="+971"><input type="tel" id="mobile" name="mobile" data-tel="mob" inputmode="numeric" placeholder="50 123 4567"></div><div class="err">Please enter a mobile number.</div></div></div>
+ </div>
+ <div class="q" data-req="radio"><div class="no"></div><div><span class="t">Is your entity or branch incorporated in a Free Trade Zone? <span class="req">*</span></span>
+  <div class="opts"><label class="opt"><input type="radio" name="ftz" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="ftz" value="No"><span>No</span></label></div><div class="err">Please choose an option.</div>
+  <div class="sub" id="fzBlock" hidden>
+   <div class="full" data-req="text"><label for="fz_name">Free zone entity / branch name <span class="req">*</span></label><input id="fz_name" name="fz_name"><p class="hint" style="margin:6px 0 0">Prefilled from the company legal name. Change it if the free zone entity or branch has a different name.</p><div class="err">This field is required.</div></div>
+   <div data-req="pick" data-pick="fz_country"><label for="fz_country">Country <span class="req">*</span></label><select id="fz_country" name="fz_country"></select><input id="fz_country_other" name="fz_country_other" class="other" placeholder="Type country name" hidden><div class="err">Please select or type a country.</div></div>
+   <div data-req="pick" data-pick="fz_city"><label for="fz_city">City <span class="req">*</span></label><select id="fz_city" name="fz_city"></select><input id="fz_city_other" name="fz_city_other" class="other" placeholder="Type city name" hidden><div class="err">Please select or type a city.</div></div>
+   <div class="full" data-req="pick" data-pick="fz_zone"><label for="fz_zone">Free zone <span class="req">*</span></label><select id="fz_zone" name="fz_zone"></select><input id="fz_zone_other" name="fz_zone_other" class="other" placeholder="Type the free zone name" hidden><div class="err">Please select or type the free zone.</div></div>
+  </div></div></div>
+ <div class="row2">
+  <div class="q"><div class="no"></div><div><label class="t" for="pc_name">Primary Contact Person Name</label><input id="pc_name" name="pc_name" autocomplete="name"><div class="err">This field is required.</div></div></div>
+  <div class="q"><div class="no"></div><div><label class="t" for="pc_desig">Designation</label><input id="pc_desig" name="pc_desig"><div class="err">This field is required.</div></div></div>
+ </div>
+ <div class="q" data-req="email-opt"><div class="no"></div><div><label class="t" for="co_email">Official Email Address</label><input type="email" id="co_email" name="co_email" placeholder="accounts@company.com"><div class="err">Please enter a valid email address.</div></div></div>
+</section>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" data-title="VAT &amp; Tax Information" data-short="VAT &amp; Tax" data-sec="Section 2" hidden>
+<section class="s">
+ <div class="sh"><b>Section 2</b><h2>VAT &amp; Tax Information</h2></div>
+ <div class="q" data-req="radio"><div class="no"></div><div><span class="t">Are you registered for UAE VAT? <span class="req">*</span></span><div class="opts"><label class="opt"><input type="radio" name="vat_reg" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="vat_reg" value="No"><span>No</span></label><label class="opt"><input type="radio" name="vat_reg" value="NA"><span>NA</span></label></div><div class="err">Please choose an option.</div></div></div>
+ <div class="q" data-req="trn" id="qTrn" hidden><div class="no"></div><div><label class="t" for="trn">UAE VAT Tax Registration Number (TRN) <span class="req">*</span></label><input id="trn" name="trn" inputmode="numeric" maxlength="15" placeholder="15-digit TRN" class="half"><div class="err">TRN should be 15 digits.</div></div></div>
+ <div class="row2">
+  <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="tin">Tax Identification Number (TIN) <span class="req">*</span></label><input id="tin" name="tin"><div class="err">This field is required.</div></div></div>
+  <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="ct_no">Corporate Tax No. <span class="req">*</span></label><input id="ct_no" name="ct_no"><div class="err">This field is required.</div></div></div>
+ </div>
+ <div class="q" data-req="radio"><div class="no"></div><div><span class="t">Are you registered for a VAT tax group? <span class="req">*</span></span><div class="opts"><label class="opt"><input type="radio" name="vat_group" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="vat_group" value="No"><span>No</span></label></div><div class="err">Please choose an option.</div>
+  <div id="grpWrap" data-req="text" hidden style="margin-top:12px"><label class="t" for="group_name" style="font-weight:500">Please mention the group company name <span class="req">*</span></label><input id="group_name" name="group_name"><div class="err">This field is required.</div></div></div></div>
+ <div class="q"><div class="no"></div><div><label class="t" for="ior">IOR Number (Importer of Record Number)</label><input id="ior" name="ior" class="half"></div></div>
+ <div class="q" data-req="radio"><div class="no"></div><div><span class="t">Applicable e-invoicing phase <span class="req">*</span></span><div class="opts col">
+  <label class="opt"><input type="radio" name="phase" value="Phase 1"><span>Phase 1: annual revenue AED 50m and above (go-live 1 Jan 2027)</span></label>
+  <label class="opt"><input type="radio" name="phase" value="Phase 2"><span>Phase 2: annual revenue below AED 50m (go-live 1 Jul 2027)</span></label>
+  <label class="opt"><input type="radio" name="phase" value="Phase 3"><span>Phase 3: Government Entity</span></label></div><div class="err">Please choose an option.</div></div></div>
+ <div class="q" data-req="radio"><div class="no"></div><div><span class="t">Have you appointed an Accredited Service Provider (ASP)? <span class="req">*</span></span><div class="opts"><label class="opt"><input type="radio" name="asp" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="asp" value="No"><span>No</span></label><label class="opt"><input type="radio" name="asp" value="In progress"><span>In progress</span></label></div><div class="err">Please choose an option.</div></div></div>
+ <div class="q" id="qAsp" hidden><div class="no"></div><div><label class="t" for="asp_name">Name of your Accredited Service Provider (ASP) <span class="req">*</span></label><input id="asp_name" name="asp_name"><div class="err">This field is required.</div></div></div>
+ <div class="q" data-req="radio"><div class="no"></div><div><span class="t">Do you have a Peppol ID? <span class="req">*</span></span><div class="opts"><label class="opt"><input type="radio" name="peppol" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="peppol" value="No"><span>No</span></label><label class="opt"><input type="radio" name="peppol" value="In progress"><span>In progress</span></label></div><div class="err">Please choose an option.</div></div></div>
+ <div class="q" data-req="text" id="qPeppol" hidden><div class="no"></div><div><label class="t" for="peppol_id">Please provide your Peppol ID <span class="req">*</span></label><input id="peppol_id" name="peppol_id" class="half"><div class="err">This field is required.</div></div></div>
+ <div class="q" data-req="text"><div class="no"></div><div><label class="t" for="impl_date">Expected e-Invoicing implementation date <span class="req">*</span></label><input type="date" id="impl_date" name="impl_date" class="half"><div class="err">This field is required.</div></div></div>
+</section>
+</div>
+
+<!-- STEPS 3 to 6 -->
+<div class="step" data-title="Owners / Partner's Details" data-short="Owners" data-sec="Section 3" hidden>
+<section class="s"><div class="sh"><b>Section 3</b><h2>Owners / Partner's Details as per Trade License</h2></div>
+ <div class="tbl"><div class="ents" data-k="own"></div><button type="button" class="add" data-add="own">+ Add another owner / partner</button><div class="stot" id="shareTot" aria-live="polite"><div class="stot-t"><b>Total share</b><span id="shareVal">0%</span></div><div class="stot-bar"><i id="shareBar"></i></div><div class="stot-m" id="shareMsg">All owners / partners together must add up to 100%.</div></div></div></section>
+</div>
+<div class="step" data-title="Ultimate Beneficial Owner(s)" data-short="UBO" data-sec="Section 4" hidden>
+<section class="s"><div class="sh"><b>Section 4</b><h2>Ultimate Beneficial Owner(s)<small>Optional. The ultimate physical person that individually controls more than 25% of the Group to which your company belongs. Leave this blank if it does not apply.</small></h2></div>
+ <div class="tbl"><div class="ents" data-k="ubo"></div><button type="button" class="add" data-add="ubo">+ Add another beneficial owner</button></div></section>
+</div>
+<div class="step" data-title="Authorised Signatory Details" data-short="Signatories" data-sec="Section 5" hidden>
+<section class="s"><div class="sh"><b>Section 5</b><h2>Authorised Signatory Details</h2></div>
+ <div class="tbl"><div class="ents" data-k="sig"></div><button type="button" class="add" data-add="sig">+ Add another signatory</button></div></section>
+</div>
+<div class="step" data-title="Accounts Payable &amp; Receivable" data-short="Accounts" data-sec="Section 6" hidden>
+<section class="s"><div class="sh"><b>Section 6</b><h2>Account Payable &amp; Receivable Department Details</h2></div>
+ <div class="tbl"><div class="ents" data-k="apr"></div><button type="button" class="add" data-add="apr">+ Add another contact</button></div></section>
+</div>
+
+<!-- STEP 7 -->
+<div class="step" data-title="Key Contacts" data-short="Contacts" data-sec="Sections 7 to 9" hidden>
+<section class="s"><div class="sh"><b>Section 7</b><h2>Main contact person for Stellarres LLC FZ relationship</h2></div>
+ <div class="tbl"><div class="ents" data-k="mcp"></div><button type="button" class="add" data-add="mcp">+ Add another contact person</button></div></section>
+<section class="s"><div class="sh"><b>Section 8</b><h2>Authorised purchasing officer / person<small>The person who places orders with Stellarres LLC FZ.</small></h2></div>
+ <div class="tbl"><div class="ents" data-k="pur"></div><button type="button" class="add" data-add="pur">+ Add another purchasing officer</button></div></section>
+<section class="s"><div class="sh"><b>Section 9</b><h2>Authorised warehouse person<small>The person authorised to accept deliveries from Stellarres LLC FZ.</small></h2></div>
+ <div class="tbl"><div class="ents" data-k="wh"></div><button type="button" class="add" data-add="wh">+ Add another warehouse person</button></div></section>
+</div>
+
+<!-- STEP 8 -->
+<div class="step" data-title="Business Information &amp; Trade References" data-short="Trade info" data-sec="Section 10" hidden>
+<section class="s">
+ <div class="sh"><b>Supplementary</b><h2>Supplementary information</h2></div>
+ <div class="q" data-req="num"><div class="no"></div><div><label class="t" for="sales">Average annual sales of your company / group (AED) <span class="req">*</span></label><input type="number" id="sales" name="sales" min="0" step="1" inputmode="numeric" placeholder="Amount in AED, for example 25000000" class="half"><p class="hint" style="margin:6px 0 0">Please attach your last 3 years audit reports in the Documents step.</p><div class="err">Please enter the average annual sales in AED.</div></div></div>
+</section>
+<section class="s"><div class="sh"><b>Section 10</b><h2>Trade reference: top 5 suppliers<small>Optional. Add up to 5 of your main suppliers.</small></h2></div>
+ <div class="tbl"><div class="ents" data-k="sup"></div><button type="button" class="add" data-add="sup">+ Add another supplier</button></div></section>
+<section class="s"><div class="sh"><b>Section 10</b><h2>Trade reference: top 5 customers<small>Optional. Add up to 5 of your main customers.</small></h2></div>
+ <div class="tbl"><div class="ents" data-k="cus"></div><button type="button" class="add" data-add="cus">+ Add another customer</button></div></section>
+</div>
+
+<!-- STEP 9 -->
+<div class="step" data-title="Supporting Documents" data-short="Documents" data-sec="Documents" data-kind="docs" hidden>
+<section class="s">
+ <div class="sh"><b>Documents</b><h2>Supporting Documents<small>Upload clear copies as PDF, JPG or PNG, up to 10 MB per file. You can add more than one file in a box, for example all trade license pages or both sides of an Emirates ID.</small></h2></div>
+ <div id="docsCo"></div>
+</section>
+<section class="s">
+ <div class="sh"><b>People</b><h2>Owners, Beneficial Owners &amp; Signatories<small>One set of documents per person. If someone appears in more than one section, upload their documents once. Documents for beneficial owners are optional.</small></h2></div>
+ <div id="docsPeople"></div>
+</section>
+<p class="note" style="margin:0 0 14px">Your files are uploaded when you submit the form. If you reload the page before submitting, please add them again.</p>
+</div>
+
+<!-- STEP 10 -->
+<div class="step" data-title="Declaration &amp; Signature" data-short="Declare &amp; sign" data-sec="Declaration" data-kind="decl" hidden>
+<section class="s">
+ <div class="sh"><b>Declaration</b><h2>Customer Declaration</h2></div>
+ <div class="q" style="grid-template-columns:minmax(0,1fr)" data-req="check"><div>
+  <blockquote>"I hereby confirm that the information provided in this form is true, accurate and complete to the best of my knowledge. I agree to notify your company of any changes to the above information, including changes to VAT registration details, company information and e-Invoicing arrangements."</blockquote>
+  <label class="check"><input type="checkbox" id="agree" name="agree"> I confirm and agree to the above declaration. <span class="req">*</span></label>
+  <div class="err">Please confirm the declaration to submit.</div></div></div>
+ <div class="q" style="grid-template-columns:minmax(0,1fr)"><div>
+  <span class="t" style="font-size:17px">Form filled by</span>
+  <div class="grid2">
+   <div data-req="text"><label for="by_name">Name of person who filled this form <span class="req">*</span></label><input id="by_name" name="by_name" autocomplete="name"><div class="err">Please enter your name.</div></div>
+   <div data-req="text"><label for="by_pos">Position <span class="req">*</span></label><input id="by_pos" name="by_pos"><div class="err">Please enter your position.</div></div>
+   <div data-req="text"><label for="by_tel">Contact No. <span class="req">*</span></label><div class="ph"><input class="cc" name="by_tel_cc" aria-label="Contact country code" value="+971"><input type="tel" id="by_tel" name="by_tel" data-tel="mob" inputmode="numeric" placeholder="50 123 4567"></div><div class="err">Please enter a contact number.</div></div>
+   <div data-req="email"><label for="by_mail">Email ID <span class="req">*</span></label><input type="email" id="by_mail" name="by_mail"><div class="err">Please enter a valid email address.</div></div>
+  </div>
+  <div data-req="sig" style="margin-top:18px">
+   <span class="t">Signature <span class="req">*</span></span>
+   <p class="hint">Sign inside the box with your finger, stylus or mouse.</p>
+   <div class="sigbox"><canvas id="sig" aria-label="Signature pad"></canvas><div class="sigline"></div><div class="sigph" id="sigph">Sign here</div></div>
+   <div class="sigrow"><span id="sigdate"></span><button type="button" class="btn2" id="sigclear">Clear signature</button></div>
+   <div class="err">Please sign the form.</div>
+  </div></div></div>
+</section>
+</div>
+
+<!-- STEP 11 -->
+<div class="step" data-title="Review &amp; Submit" data-short="Review" data-kind="review" hidden>
+<section class="s">
+ <div class="sh"><b>Review</b><h2>Review your details<small>Please check everything below. Use Edit to change any section, then come back here to submit.</small></h2></div>
+ <div id="review"></div>
+</section>
+</div>
+
+<div class="navb">
+ <button type="button" class="back" id="back" hidden>Back</button>
+ <button type="submit" class="go" id="next">Continue</button>
+ <span class="sum" id="sum" role="alert"></span>
+</div>
+<div id="status" aria-live="polite"></div>
+<input type="text" name="company_website" id="hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+</form>
+</div>
+
+<div class="done" id="done">
+ <div class="tick"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+ <h2>Thank you, your form has been submitted</h2>
+ <p id="donemsg">Stellarres will review your details and update your customer record for UAE e-Invoicing.</p>
+ <div class="ref"><small>Reference</small><span id="doneref"></span></div>
+ <p id="donemail"></p>
+</div>
+</main>
+
+<footer><div class="wrap">
+ <div><b>Stellarres LLC FZ</b><br>TRN: 104942409400003</div>
+ <div>Email: <a href="mailto:accounts@stellarres.com">accounts@stellarres.com</a></div>
+</div></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
