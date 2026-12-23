@@ -1,7 +1,7 @@
-import { uploadFile } from '../lib/zoho.js';
+import { uploadFile } from '../lib/google.js';
 import { readTicket, readRaw } from '../lib/ticket.js';
 
-// Receives one document (or one part of a large one) straight from the browser and stores it in the submission's WorkDrive folder.
+// Receives one document (or one part of a large one) straight from the browser and stores it in the submission's Google Drive folder.
 const SLOT = /^(tradeLicenceFile|vatCertFile|ctCertFile|ejariFile|auditFile|(owners|ubo|signatories)\.\d{1,2}\.(passport|visa|eid))$/;
 const MAX_PART = 4 * 1024 * 1024;
 const safe = s => String(s || 'document').replace(/[\\/:*?"<>|#%]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 100) || 'document';

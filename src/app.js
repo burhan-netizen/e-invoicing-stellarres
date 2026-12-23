@@ -466,7 +466,7 @@ Object.keys(counters).forEach(k=>{
  show(data&&data.cur?Math.min(data.cur,steps.length-1):0,false);
 })();
 
-// ---------------- live submission: documents to Stellarres' Zoho WorkDrive, then /api/submit ----------------
+// ---------------- live submission: documents to Stellarres' Google Drive, then /api/submit ----------------
 const INVITE=(()=>{try{return(new URLSearchParams(location.search).get('r')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,40);}catch(_){return '';}})();
 const pickVal=id=>{const x=$('#'+id),o=$('#'+id+'_other');if(!x)return '';if(x.hidden||x.value===OTHER)return o?o.value.trim():'';return x.value.trim();};
 const val=id=>{const x=$('#'+id);return x?x.value.trim():'';};

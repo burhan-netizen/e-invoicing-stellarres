@@ -1,16 +1,9 @@
 import crypto from 'node:crypto';
-import { sheet, URLS } from '../lib/zoho.js';
-import { TABS, readSettings, writeSetting, log, RECIPIENT_COLUMNS, SUBMISSION_COLUMNS, PEOPLE_COLUMNS, LOG_COLUMNS, SETTINGS_COLUMNS } from '../lib/sheet.js';
+import { TABS, readSettings, writeSetting, log, ensureTabs } from '../lib/sheet.js';
 import { runBatch, recipientStats, sendOne, siteUrl } from '../lib/sender.js';
 
 // Admin page actions (public/admin.html). Protected by ADMIN_PASSWORD.
 const same = (a, b) => { const x = crypto.createHash('sha256').update(String(a)).digest(), y = crypto.createHash('sha256').update(String(b)).digest(); return crypto.timingSafeEqual(x, y); };
-
-async function sheetCheck() {
-  const tabs = (await sheet.list()).map(t => t.worksheet_name);
-  const want = { [TABS.recipients]: RECIPIENT_COLUMNS, [TABS.settings]: SETTINGS_COLUMNS, [TABS.submissions]: SUBMISSION_COLUMNS(), [TABS.people]: PEOPLE_COLUMNS(), [TABS.log]: LOG_COLUMNS };
-  return Object.keys(want).map(t => ({ tab: t, ok: tabs.includes(t) }));
-}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed' });
@@ -21,8 +14,9 @@ export default async function handler(req, res) {
   const { action, mode, email } = req.body || {};
   try {
     if (action === 'status') {
-      const [settings, stats, tabs] = await Promise.all([readSettings(), recipientStats(), sheetCheck()]);
-      return res.status(200).json({ ok: true, settings: settings.map, stats, tabs, sheetUrl: process.env.ZOHO_SHEET_ID ? `${URLS.sheet}/sheet/open/${process.env.ZOHO_SHEET_ID}` : '', siteUrl: siteUrl() });
+      const tabs = (await ensureTabs()).map(tab => ({ tab, ok: true }));
+      const [settings, stats] = await Promise.all([readSettings(), recipientStats()]);
+      return res.status(200).json({ ok: true, settings: settings.map, stats, tabs, sheetUrl: process.env.GOOGLE_SHEET_URL || '', siteUrl: siteUrl() });
     }
     if (action === 'start') {
       if (!['Invitations', 'Reminders'].includes(mode)) return res.status(400).json({ ok: false, error: 'Unknown mode.' });

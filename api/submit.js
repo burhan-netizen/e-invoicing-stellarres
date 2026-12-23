@@ -1,6 +1,7 @@
 import { SECTIONS, GROUPS, MAX_PEOPLE, validate, summaryRows, peopleRecords, docSlots } from '../lib/schema.js';
 import { buildInternalPdf, buildSubmissionPdf } from '../lib/pdf.js';
-import { downloadFile, uploadFile, renameFile, trashFile, sendMail, sheet, workdriveLink, workdriveFolderLink } from '../lib/zoho.js';
+import { readFile, uploadFile, renameFolder, trashFile, sheet, fileLink, folderLink } from '../lib/google.js';
+import { sendMail } from '../lib/zoho.js';
 import { readTicket } from '../lib/ticket.js';
 import { submissionEmail, esc, COMPANY, FORM_NAME } from '../lib/email.js';
 import { TABS } from '../lib/sheet.js';
@@ -22,7 +23,7 @@ async function mapLimit(items, limit, fn) {
   return out;
 }
 
-// Zoho Mail attachments: keep the email well under the size Zoho accepts. Bigger PDFs are shared as a WorkDrive link.
+// Zoho Mail attachments: keep the email well under the size Zoho accepts. Bigger PDFs are shared as a Google Drive link.
 const ATTACH_LIMIT = 15 * 1024 * 1024;
 
 export default async function handler(req, res) {
@@ -74,20 +75,19 @@ export default async function handler(req, res) {
     }
   }
 
-  // Read every document back from WorkDrive (they go inside the PDF as annexes). Large files arrive in parts:
-  // those are joined into one file in WorkDrive and the parts go to the WorkDrive trash.
+  // Read every document back from Google Drive (they go inside the PDF as annexes). Large files arrive in parts:
+  // those are joined into one file in Drive and the parts go to the Drive trash.
   const withFiles = documents.filter(d => d.ids);
   try {
     await mapLimit(withFiles, 4, async d => {
       const parts = [];
-      for (const id of d.ids) parts.push(await downloadFile(id));
+      for (const id of d.ids) parts.push(await readFile(ticket.f, id, d.ids.length === 1 ? d.fileName : ''));
       d.bytes = parts.length === 1 ? parts[0] : new Uint8Array(Buffer.concat(parts.map(p => Buffer.from(p))));
       if (d.ids.length === 1) {
         d.fileId = d.ids[0];
-        await renameFile(d.fileId, d.fileName).catch(e => console.error('Rename failed', d.field, e.message));
       } else {
         d.fileId = await uploadFile(ticket.f, d.fileName, d.bytes, d.contentType);
-        await Promise.all(d.ids.map(id => trashFile(id).catch(e => console.error('Trash failed', id, e.message))));
+        await Promise.all(d.ids.map(id => trashFile(ticket.f, id).catch(e => console.error('Trash failed', id, e.message))));
       }
     });
   } catch (e) {
@@ -104,7 +104,7 @@ export default async function handler(req, res) {
   } catch (e) { console.error('Customer PDF failed', e); }
 
   // Name the folder after the company and save the full PDF in it.
-  await renameFile(ticket.f, `${legalName} - ${ref}`).catch(e => console.error('Folder rename failed', e.message));
+  await renameFolder(ticket.f, `${legalName} - ${ref}`).catch(e => console.error('Folder rename failed', e.message));
   let pdfId = null;
   if (internal) pdfId = await uploadFile(ticket.f, `${baseName}.pdf`, internal.bytes, 'application/pdf').catch(e => { console.error('PDF save failed', e.message); return null; });
 
@@ -136,14 +136,16 @@ export default async function handler(req, res) {
     ['Form filled by', [val('filledByName'), val('filledByPosition'), val('filledByEmail')].filter(Boolean).join(', ')],
     ['Documents', `${documents.filter(d => !d.na).length} files${documents.some(d => d.na) ? `, ${documents.filter(d => d.na).length} not applicable or not provided` : ''}`],
   ];
-  const folderLink = `<a href="${workdriveFolderLink(ticket.f)}">open the WorkDrive folder</a>`;
+  const openFolder = `<a href="${folderLink(ticket.f)}">open the Google Drive folder</a>`;
   const note = (bigPdf && pdfId
-    ? `The full submission PDF is too large for email, so it is saved in WorkDrive: <a href="${workdriveLink(pdfId)}">${esc(baseName)}.pdf</a>.`
+    ? `The full submission PDF is too large for email, so it is saved in Google Drive: <a href="${fileLink(pdfId)}">${esc(baseName)}.pdf</a>.`
+    : bigPdf
+      ? 'The full submission PDF is too large for email and could not be saved this time. Every answer is in the Google Sheet.'
     : internal
       ? `The full submission is attached as one PDF: <b>${esc(baseName)}.pdf</b>, with every answer, the signed declaration and the documents as annexes.`
       : 'The documents are attached. The summary PDF could not be made this time, so please refer to the details above.')
-    + ` The original documents are in WorkDrive: ${folderLink}.`
-    + (looseLinks.length ? `<br><br>Documents too large to attach: ${looseLinks.map(d => `<a href="${workdriveLink(d.fileId)}">${esc(d.label)}</a>`).join(', ')}` : '');
+    + ` The original documents are in Google Drive: ${openFolder}.`
+    + (looseLinks.length ? `<br><br>Documents too large to attach: ${looseLinks.map(d => `<a href="${fileLink(d.fileId)}">${esc(d.label)}</a>`).join(', ')}` : '');
 
   // The customer's copy goes to whoever filled in the form, or the company email if that is all there is.
   const copyTo = [values.filledByEmail, values.companyEmail].map(x => String(x || '').trim()).find(Boolean) || '';
@@ -170,7 +172,7 @@ export default async function handler(req, res) {
     }).catch(e => console.error('Customer copy failed', e.message));
   }
 
-  // Zoho Sheet: one row per submission, one row per person, and the invitation marked as submitted.
+  // Google Sheet: one row per submission, one row per person, and the invitation marked as submitted.
   const record = { Reference: ref, 'Submitted at (UAE)': `${uaeTime(submittedAt)} UAE`, 'Invite ID': String(invite || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40) };
   for (const s of SECTIONS) for (const f of s.fields) {
     if (['group', 'docs', 'signature'].includes(f.type)) continue;
@@ -179,16 +181,16 @@ export default async function handler(req, res) {
   }
   const { cells, people } = peopleRecords(values);
   Object.assign(record, cells);
-  record.Documents = documents.map(d => `${d.label}: ${d.na ? d.name : workdriveLink(d.fileId)}`).join('\n');
-  record['Full submission PDF'] = pdfId ? workdriveLink(pdfId) : '';
-  record['Documents folder'] = workdriveFolderLink(ticket.f);
+  record.Documents = documents.map(d => `${d.label}: ${d.na ? d.name : fileLink(d.fileId)}`).join('\n');
+  record['Full submission PDF'] = pdfId ? fileLink(pdfId) : '';
+  record['Documents folder'] = folderLink(ticket.f);
   record['Declaration accepted'] = 'Yes';
   record.Signed = values.signature ? 'Yes (drawn signature in the PDF)' : '';
   try {
     await sheet.add(TABS.submissions, record);
     if (people.length) await sheet.add(TABS.people, people.map(p => ({ Reference: ref, Company: legalName, ...p })));
     await markSubmitted({ invite: record['Invite ID'], emails: [values.filledByEmail, values.companyEmail, ...(values.mainContacts || []).map(c => c.email)].filter(Boolean), ref });
-  } catch (e) { console.error('Zoho Sheet update failed', ref, e.message); }
+  } catch (e) { console.error('Google Sheet update failed', ref, e.message); }
 
   console.log('Submission saved and emailed', ref, COMPANY);
   return res.status(200).json({ ok: true, ref, copyTo });

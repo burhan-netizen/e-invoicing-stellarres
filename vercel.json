@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/submit.js": { "maxDuration": 60, "includeFiles": "lib/assets/**" },
+    "api/submit.js": { "maxDuration": 300, "includeFiles": "lib/assets/**" },
     "api/upload.js": { "maxDuration": 60 },
     "api/admin.js": { "maxDuration": 60, "includeFiles": "lib/assets/**" },
     "api/cron.js": { "maxDuration": 60, "includeFiles": "lib/assets/**" }
