@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "gen:countries": "node scripts/gen-countries.mjs"
+    "gen:countries": "node scripts/gen-countries.mjs",
+    "gen:phone": "node scripts/gen-phone.mjs"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

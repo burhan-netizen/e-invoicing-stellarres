@@ -50,7 +50,7 @@ The tabs are made automatically the first time someone signs in to `/admin.html`
 | `ZOHO_CLIENT_ID` / `ZOHO_CLIENT_SECRET` / `ZOHO_REFRESH_TOKEN` | From step 2 |
 | `MAIL_FROM` | `accounts@stellarres.com` (the mailbox the token belongs to) |
 | `MAIL_TO` | Who gets new submissions, default `accounts@stellarres.com` (comma separate for more) |
-| `SITE_URL` | The live form address, used in invitation links, for example `https://e-invoicing.stellarres.com` |
+| `SITE_URL` | The live form address, used in invitation links, currently `https://stellarres-e-invoicing.vercel.app`. The old address (e-invoicing-stellarres.vercel.app) forwards to it, see `vercel.json` |
 | `FORM_SECRET` | Any long random text. Seals the upload tickets |
 | `ADMIN_PASSWORD` | Password for `/admin.html` |
 | `SEND_CUSTOMER_COPY` | Optional. `false` stops the copy to the customer |
@@ -67,6 +67,7 @@ The tabs are made automatically the first time someone signs in to `/admin.html`
 ## Local build
 
 `npm install && npm run build` (bundles `src/app.js` into `public/app.js`).
+Phone number lengths per country are in `lib/phone-lengths.js` (`npm run gen:phone` remakes it after updating libphonenumber-js).
 New questions in `lib/schema.js` get their own sheet columns automatically.
 
 Fonts in `lib/assets` are Inter (SIL Open Font License).
