@@ -1,7 +1,8 @@
 // Stellarres LLC FZ customer onboarding and UAE e-Invoicing form (browser). Built into public/app.js by scripts/build.mjs.
 // Rules for required fields match lib/schema.js, which the server uses to check every submission.
 import { validate } from '../lib/schema.js';
-import { phoneLengths, phoneProblem, keepsZero, lengthText } from '../lib/phone.js';
+import { phoneLengths, phoneProblem, keepsZero } from '../lib/phone.js';
+import { SAMPLES } from './phone-samples.js';
 import { COUNTRIES as DIALS } from './countries.js';
 
 const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -309,8 +310,9 @@ const cutTel=x=>{let v=x.value.replace(/[^\d ]/g,'');const l=phoneLengths(ccOf(x
  const max=l?l[l.length-1]:14;let n=0;v=[...v].filter(c=>c===' '||++n<=max).join('');if(v!==x.value)x.value=v;};
 const fmtEid=v=>{const d=v.replace(/\D/g,'').slice(0,15);return [d.slice(0,3),d.slice(3,7),d.slice(7,14),d.slice(14,15)].filter(Boolean).join('-');};
 const EID_RE=/^784-\d{4}-\d{7}-\d$/;
-const placeTel=()=>$$('input[data-tel]').forEach(x=>{const cc=ccOf(x).replace(/\D/g,''),k=x.dataset.tel,l=phoneLengths(cc,k);
- x.placeholder=cc==='971'?(k==='mob'?'50 123 4567':'4 123 4567'):l?`${lengthText(l)} digits`:k==='land'?'Landline number':k==='any'?'Phone number':'Mobile number';});
+// the empty field shows a sample number of the chosen country
+const placeTel=()=>$$('input[data-tel]').forEach(x=>{const k=x.dataset.tel,p=SAMPLES[ccOf(x).replace(/\D/g,'')]||[];
+ x.placeholder=(k==='mob'?p[1]||p[0]:p[0]||p[1])||(k==='land'?'Landline number':k==='any'?'Phone number':'Mobile number');});
 document.addEventListener('input',e=>{const x=e.target;
  if(x.matches('input[data-tel]'))cutTel(x);
  if(x.matches('[data-key=eid]')){const f=fmtEid(x.value);if(f!==x.value)x.value=f;}
